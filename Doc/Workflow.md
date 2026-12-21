@@ -5,9 +5,10 @@
 
 ## KPIs
 > Rmemeber by assignment *Evaluate at least the end-to-end delay of messages*
-* Mean end-to-end delay (overall and per plane)      [95th percentile]
+* **Mean end-to-end delay (overall and per plane)**  [95th percentile]
 * Mean across planes of the delay standard deviation [95th percentile]
 * Mean throughput per plane                          [95th percentile]
+* Mean Data Link queue size                          [95th percentile]
 
 # Modeling and evaluation
 
@@ -17,9 +18,17 @@
 
 # Defining factors
 
-* N : Aircraft Number
-* K : Channels
+## Factors
+* N : Aircraft Number, \{1,5,10,50\}
+* K : Channels, \{1,5,10,50\}
 * \+ (?)
+
+## Parameters
+* L : Packet Size \{1[kB]\} (?)
+* C : Data Link Bandwidth \{512[B/s]\} (?)
+-- RANDOM VARIABLEs CHARACTERISTICS
+* T : Inter Packet Time (eg Reciprocal of Packet Arrival Rate) (exp) \{[s]\}
+* D : Overhead Delay (exp|log-normal) \{[s]\}
 
 # Implementation and verification
 

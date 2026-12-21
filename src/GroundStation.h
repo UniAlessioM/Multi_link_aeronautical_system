@@ -4,6 +4,7 @@
 using namespace omnetpp;
 
 #include <list>
+#include "Packet.h"
 
 namespace AircraftSimulation{
 
@@ -13,7 +14,7 @@ namespace AircraftSimulation{
  */
 class GroundStation : public cSimpleModule{
 protected:
-    std::list<int>* receiver; // Pack of receivers (Data Links) modelled as waiting list
+    std::list<int>* receiver; // Pack of receivers (Data Links) modeled as waiting list
 public:
     /**
      * @brief Initialization method (req.by cSimpleModule)

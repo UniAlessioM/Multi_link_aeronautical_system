@@ -3,6 +3,8 @@
 #include <omnetpp.h>
 using namespace omnetpp;
 
+#include "Packet.h"
+
 namespace AircraftSimulation{
 
 /**
@@ -10,6 +12,8 @@ namespace AircraftSimulation{
  * @todo design
  */
 class Aircraft : public cSimpleModule{
+protected:
+    cMessage* generate;
 public:
     /**
      * @brief Initialization method (req.by cSimpleModule)
@@ -20,6 +24,11 @@ public:
      * @brief Handle timers associated with packet generation
      */
     virtual void handleMessage(cMessage *msg);
+
+    /**
+     * @brief
+     */
+    void generateNextPacket();
 };
 
 }

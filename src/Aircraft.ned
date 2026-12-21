@@ -20,6 +20,9 @@ package simulation;
 // On current model the Aircraft only send packets and never receive
 simple Aircraft
 {
+    parameters:
+        int L = default(1024); // Packet Size
+        double T @unit(s) = default(10s); //Inter Packet Time
     gates:
-        output transmitter;
+        output transmitter; // remeber wireless!
 }
