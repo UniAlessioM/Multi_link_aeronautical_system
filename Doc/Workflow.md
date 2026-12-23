@@ -41,15 +41,15 @@ graph LR
 
 ## Evaluation
 
-> Real word comparison
+We based the sistem on the Areonautical comunication on the ADS-B (_Automatic Dependent Surveillance–Broadcast_), using the 1090 MHz Extended Squitter (1090ES) link. 
+This protocol message is composed of 112 bits of which 56 are the real ADS-B message and 24 for the CRC. The physical data rate is 1 Mbps. We assume that each aircraft send about 5 messages per seconds.
+So given ideal channel condition, and that most comunication happen in LoS codition we have assumed the trasmitted bit probability as $P_b = 10^{-6}$ so considering independent bit error probability the probabiity of reciving a wrong message is:
 
-We based the system on the areonautical comunication protocol: ACARS (_Aircraft Communication Addressing and Reporting System_), mostly considering only the ATC (_Air Trafic Control_) messages, that are based on the ARINC 623 text protocol. We consider that this protocol adds 38 charaters of preable (CRC, AKC, ect...) and a maximum of 220 message charactes, We set the $L$ of the sistem based on an assumption that we trasmit 90 message char, and this is traslated in a total of 1024 bits. So given ideal channel condition and a low interfecence level (due to working at a restricted frequency range) and that most comunication happen in LoS codition we have assumed the trasmitted bit error probability as $P_b = 10^{-6}$ so considering independent bits the probabiity of reciving a wrong message is:
+$$P_{112} = 1 - (1 - 10^{-6})^{112} \approx 0.000111 \Rightarrow 0.011\%$$
 
-$$P_{1024} = 1 - (1 - 10^{-6})^{1024} \approx 0.00102 \Rightarrow 0.102\%$$
+The 24-bit CRC detects all patterns of up to 5 bit errors, so the probability of an undetected error is bounded by the probability of 6 or more errors:
 
-Althow we have a 16bit crc that allows error detection up to 3 bit, so the packet error probabilty can be aprozimated:
-
-$$P_{Pkt:1024} \approx \binom{1024}{4} (10^{-6})^{4} (1-10^{-6})^{1020} \approx 4.55 \cdot 10^{-14}$$
+$$P_{Pkt:112} \approx \binom{112}{6} (10^{-6})^{6} (1-10^{-6})^{106} \approx 2.4 \cdot 10^{-27}$$
 
 So we can assume no errors are recived, and we can omit retrassmission. Lastly it's resanable to assume that the time for a plane to generate a message is independent from the time required to access the channel. 
 
