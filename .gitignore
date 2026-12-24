@@ -1,0 +1,5 @@
+doc/img/*
+!doc/img/Multi_path.tex
+!doc/img/Multi_path.png
+!doc/img/Single_path.tex
+!doc/img/Single_path.png

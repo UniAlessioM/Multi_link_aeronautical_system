@@ -41,30 +41,33 @@ graph LR
 
 ## Evaluation
 
-We based the sistem on the Areonautical comunication on the ADS-B (_Automatic Dependent Surveillance–Broadcast_), using the 1090 MHz Extended Squitter (1090ES) link that established the physical data rate is 1 Mbps. 
-This protocol message consists of 112 bits, 56 of which make up the actual ADS-B message, while the remaining 56 contain other information (for example, the CRC bits). 
+We based our Aeronautical comunication system on the ADS-B (_Automatic Dependent Surveillance–Broadcast_) protocol, using the 1090 MHz Extended Squitter (1090ES) link that established an average physical data rate of 1 Mbps. The packet size is 112 bits, 56 of which make up the actual ADS-B message, while the remaining 56 contain other information (like the CRC bits). 
 According to this standard, an aircraft in flight typically transmits 2 position messages and 2 velocity messages per second, plus identification and other less frequent data, so we assume that each aircraft send about 5 messages per seconds.
-So given ideal channel condition, and that most comunication happen in LoS codition we have assumed the trasmitted bit probability as $P_b = 10^{-6}$ so considering independent bit error probability the probabiity of reciving a wrong message is:
+So given ideal channel condition, so comunication happen in LoS codition with low interference, we have assumed the trasmitted bit error probability as $P_b = 10^{-6}$ so considering independent between bits the probabiity of reciving a wrong message is:
 
-$$P_{112} = 1 - (1 - 10^{-6})^{112} \approx 0.000111 \Rightarrow 0.011\%$$
+$$P_{112} = 1 - (1 - 10^{-6})^{112} \approx 0.000112 \Rightarrow 0.0112\%$$
 
 The 24-bit CRC detects all patterns of up to 5 bit errors, so the probability of an undetected error is bounded by the probability of 6 or more errors:
 
-$$P_{Pkt:112} \approx \binom{112}{6} (10^{-6})^{6} (1-10^{-6})^{106} \approx 2.4 \cdot 10^{-27}$$
+$$P_{Pkt:112} \approx \binom{112}{6} (10^{-6})^{6} (1-10^{-6})^{106} \approx 2.392 \cdot 10^{-27}$$
 
 So we can assume no errors are recived, and we can omit retrassmission. Lastly it's resanable to assume that the time for a plane to generate a message is independent from the time required to access the channel. 
 
 > Theoretical comparison
 
-Having taken in it a count the assumption and their justification describe above, we can try define our system under the queueing theory. Let's firts analize the system when it operates in single path mode; we have $N$ planes that each generate a message at random following indepenedt exponential distribution, so the arrival time of a signgle message from any plane, is the sum of $N$ exponential, that's an _Erlang_ distribution. Each message has a uniform probability $\Pi_{i}$ to be assigned to the $i-th$ channel, each channel has a processing time (required to bring the message to the ground station) that is in the form of $D + L/C$ where $L$ and $C$ are costant, so they fraction is too, and $D$ is a random variabile. Summing to a radom variabile a costant dosen't change it's distribution, so al together we have consider the system like a $E_{N}/M/K$ when the $D$ delay is exponetial and $E_{N}/LN/K$ when is lognormal.
+Given the assumptions and justifications described above, we define our system under queueing theory rules. we analize firstlt message generation; There are $N$ aircraft, and each generates a message every $T$ time, where $T$ is an exponential random variable with rate $\lambda$. To us is useull to know when a new message from any aircraft gest generated, this can be model as minimum between all the $N$ exponetial RVs. As seen in the course, this can be expressed as exponential variabile with rate $N\lambda$. We can now start to analize the two operating modes:
 
-![Immage]
+* **Single-path:** As stated in the specification, each link is chosen with uniform probability. Each link therefore receives a new packet with rate $N\lambda/K$, where $K$ is the number of links. The service time of a packet is $S = D + L/C$. Since $L/C$ is constant and $D$ is random, $S$ has the same variance as $D$ but a larger mean, so its distribution differs from that of $D$. The system can be summarized in Kendall's notation as $K$ independent M/G/1 queues.
 
-In the multi path mode, we still have the same arrival rate, so the previus explained Erlang distribution. The significant change is in the way we distribute the packets, so istead of having a random distribution deciding what channel gets occoputes, we divide the packet in $K$ equal part and send them on each channel, so the main difference is that each channel gets utilized by a factor $D + \frac{L/K}{C}$. So we previus described system still stand, but for each message every channel get's utilizzed.
+<p align="center">
+    <img src="img/Single_path.png" alt="Figure: Single-Path" height="300">
+</p>
 
-![Immage]
+* **Multi-path:** Each message is divided into $K$ sub-packets, one for each link. Each link receives arrivals of rate $N\lambda$. The service time of a sub-packet is $S = D + \frac{L/K}{C}$. The constant term is smaller, but each sub-packet draws its own independent value of $D$. Each link is again an M/G/1 queue. However, the queues are not independent, since their arrivals are simultaneous, the message delay is the maximum of the $K$ sub-packet delays.
 
-
+<p align="center">
+    <img src="img/Multi_path.png" alt="Figure: Single-Path" height="300">
+</p>
 
 # Defining factors
 
