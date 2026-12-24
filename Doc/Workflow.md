@@ -41,8 +41,9 @@ graph LR
 
 ## Evaluation
 
-We based the sistem on the Areonautical comunication on the ADS-B (_Automatic Dependent Surveillance–Broadcast_), using the 1090 MHz Extended Squitter (1090ES) link. 
-This protocol message is composed of 112 bits of which 56 are the real ADS-B message and 24 for the CRC. The physical data rate is 1 Mbps. We assume that each aircraft send about 5 messages per seconds.
+We based the sistem on the Areonautical comunication on the ADS-B (_Automatic Dependent Surveillance–Broadcast_), using the 1090 MHz Extended Squitter (1090ES) link that established the physical data rate is 1 Mbps. 
+This protocol message consists of 112 bits, 56 of which make up the actual ADS-B message, while the remaining 56 contain other information (for example, the CRC bits). 
+According to this standard, an aircraft in flight typically transmits 2 position messages and 2 velocity messages per second, plus identification and other less frequent data, so we assume that each aircraft send about 5 messages per seconds.
 So given ideal channel condition, and that most comunication happen in LoS codition we have assumed the trasmitted bit probability as $P_b = 10^{-6}$ so considering independent bit error probability the probabiity of reciving a wrong message is:
 
 $$P_{112} = 1 - (1 - 10^{-6})^{112} \approx 0.000111 \Rightarrow 0.011\%$$
