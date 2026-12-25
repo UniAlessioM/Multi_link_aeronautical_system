@@ -1,7 +1,7 @@
 # Objectives and KPIs
 
 ## Objective 
-> Determine, by simulation, which of policies "_Single-path trasmission_" and "_Multi-path trasmission_" is better. For scenarios that vary in $N \in \{5,10,50\}$ number of planes and $K \in \{5,10,50\}$ number of channels; since delay is critical for aeronautical communication. Policy A is better than B if its mean delay is lower, with non-overlapping confidence intervals ($95^{th}$ percentile) under stability ($\rho < 1$).
+> Determine, by simulation, which of policies "_Single-path trasmission_" and "_Multi-path trasmission_" is better. For scenarios that vary in $N$ number of planes and $K$ number of channels; since delay is critical for aeronautical communication. Policy A is better than B if its mean delay is lower, with non-overlapping confidence intervals ($95^{th}$ percentile) under stability.
 
 ## KPIs
 > Rememeber by assignment *Evaluate at least the end-to-end delay of messages*
@@ -41,6 +41,8 @@ graph LR
 
 ## Evaluation
 
+> Real-world comparison
+
 We based our Aeronautical comunication system on the ADS-B (_Automatic Dependent Surveillance–Broadcast_) protocol, using the 1090 MHz Extended Squitter (1090ES) link that established an average physical data rate of 1 Mbps. The packet size is 112 bits, 56 of which make up the actual ADS-B message, while the remaining 56 contain other information (like the CRC bits). 
 According to this standard, an aircraft in flight typically transmits 2 position messages and 2 velocity messages per second, plus identification and other less frequent data, so we assume that each aircraft send about 5 messages per seconds.
 So given ideal channel condition, so comunication happen in LoS codition with low interference, we have assumed the trasmitted bit error probability as $P_b = 10^{-6}$ so considering independent between bits the probabiity of reciving a wrong message is:
@@ -72,15 +74,14 @@ Given the assumptions and justifications described above, we define our system u
 # Defining factors
 
 ## Factors
-* N : Aircraft Number, \{5,10,50\}
-* K : Channels, \{5,10,50\}
+* N : Aircraft Number $\{10,50,100\}$
+* K : Channels, $\{5,10,15\}$
 
 ## Parameters
-* L : Packet Size \{1024\}
-* C : Data Link Bandwidth \{512[B/s]\} (?)
--- RANDOM VARIABLEs CHARACTERISTICS
-* T : Inter Packet Time (eg Reciprocal of Packet Arrival Rate) (exp) \{[s]\}
-* D : Overhead Delay (exp|log-normal) \{[s]\}
+* L : Packet Size $\{112 bit\}$
+* C : Data Link Bandwidth $\{512 kBit/s, 1 Mbit/s\}$
+* T : Inter Packet Time \{0.25s, 0.2s\}
+* D : Overhead Delay \{75 ms, 60ms\} 30% of the trasmission time
 
 # Implementation and verification
 
