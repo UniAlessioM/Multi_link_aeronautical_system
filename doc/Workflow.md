@@ -1,13 +1,13 @@
 # Objectives and KPIs
 
 ## Objective 
-> Determine, by simulation, which of policies "_Single-path trasmission_" and "_Multi-path trasmission_" is better. For scenarios that vary in $N$ number of planes and $K$ number of channels; since delay is critical for aeronautical communication. Policy A is better than B if its mean delay is lower, with non-overlapping confidence intervals ($95^{th}$ percentile) under stability.
+> Determine, by simulation, which of policies "_Single-path trasmission_" and "_Multi-path trasmission_" is better. For scenarios that vary in $N$ number of aircrafts and $K$ number of channels; since delay is critical for aeronautical communication. Policy A is better than B if its mean delay is lower, with non-overlapping confidence intervals ($95^{th}$ percentile) under stability.
 
 ## KPIs
 > Rememeber by assignment *Evaluate at least the end-to-end delay of messages*
-* **Mean end-to-end delay (overall and per plane)**  [95th percentile]
-* Mean across planes of the delay standard deviation [95th percentile]
-* Mean throughput per plane                          [95th percentile]
+* **Mean end-to-end delay (overall and per aircraft)**  [95th percentile]
+* Mean across aircrafts of the delay standard deviation [95th percentile]
+* Mean throughput per aircraft                          [95th percentile]
 
 # Modeling and evaluation
 
@@ -15,29 +15,8 @@
 > Given the assumption:
 > * No lost packet $\Rightarrow$ Error probability is negligeble
 > * No variance in the link $\Rightarrow$ Assumed ideal channel condition and negligeble variance in distance
+> * Infinite queues $\Rightarrow$ Is resenable to create a big enough physical queue to avoid drops
 > * Independece between $T$ and $D$
-
-```mermaid
-graph LR
-
-    DecisionRule["Decision Rule"]
-    subgraph Planes["Planes"]
-        direction LR
-        MorePlanes["..."] --> DecisionRule
-        PlaneN["Plane N"] --> DecisionRule
-        Plane1["Plane 1"] --> DecisionRule
-    end
-
-    subgraph Channels["Channels"]
-        direction LR
-        DecisionRule --> Channel1["Channel 1"]
-        DecisionRule --> MoreChannel["..."]
-        DecisionRule --> ChannelK["Channel K"]
-    end
-    Channel1 --> GroundTower["Ground Tower"]
-    MoreChannel --> GroundTower
-    ChannelK --> GroundTower
-```
 
 ## Evaluation
 
@@ -53,7 +32,7 @@ The 24-bit CRC detects all patterns of up to 5 bit errors, so the probability of
 
 $$P_{Pkt:112} \approx \binom{112}{6} (10^{-6})^{6} (1-10^{-6})^{106} \approx 2.392 \cdot 10^{-27}$$
 
-So we can assume no errors are recived, and we can omit retrassmission. Lastly it's resanable to assume that the time for a plane to generate a message is independent from the time required to access the channel. 
+So we can assume no errors are recived, and we can omit retrassmission. Lastly it's resanable to assume that the time for a aircraft to generate a message is independent from the time required to access the channel. 
 
 > Theoretical comparison
 
@@ -74,14 +53,14 @@ Given the assumptions and justifications described above, we define our system u
 # Defining factors
 
 ## Factors
-* N : Aircraft Number $\{10,50,100\}$
-* K : Channels, $\{5,10,15\}$
+* N : Aircraft Number $\{50,100,150,200\}$
+* K : Channels, $\{2,4,8\}$
 
 ## Parameters
 * L : Packet Size $\{112 bit\}$
-* C : Data Link Bandwidth $\{512 kBit/s, 1 Mbit/s\}$
-* T : Inter Packet Time \{0.25s, 0.2s\}
-* D : Overhead Delay \{75 ms, 60ms\} 30% of the trasmission time
+* T : Inter Packet Time $\{0.2s\}$
+* C : Data Link Bandwidth $\{1 Mbit/s\}$
+* D : Overhead Delay $\{65ms\}$
 
 # Implementation and verification
 
