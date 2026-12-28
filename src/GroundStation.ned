@@ -7,5 +7,5 @@ simple GroundStation
         int L;
 
     gates:
-        input packetIn[K]; //Each receiver represent a Data Link (channel resources + hw/sw queue processing transmission)
+        input packetIn;
 }

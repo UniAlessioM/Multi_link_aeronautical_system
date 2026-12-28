@@ -2,8 +2,6 @@
 
 #include "GroundStation.h"
 
-namespace GroundStationSimulation{
-
 Define_Module(GroundStation);
 
 GroundStation::handleMessage(cMessage* msg){
@@ -40,4 +38,3 @@ GroundStation::handleMessage(cMessage* msg){
     }
 }
 
-}

@@ -5,9 +5,6 @@ using namespace omnetpp;
 
 #include "Packet.h"
 
-namespace AircraftSimulation{
-
-
 class Aircraft : public cSimpleModule{
 
     cMessage* timer_;
@@ -21,5 +18,3 @@ protected:
     virtual void handleMessage(cMessage* msg);
 
 };
-
-}

@@ -6,8 +6,6 @@ using namespace omnetpp;
 #include <map>
 #include "Packet.h"
 
-namespace AircraftSimulation{
-
 /**
  * @brief The reference Ground Station to which DataLinks send their traffic
  * @todo design
@@ -21,4 +19,3 @@ protected:
     virtual void handleMessage(cMessage *msg);
 };
 
-}

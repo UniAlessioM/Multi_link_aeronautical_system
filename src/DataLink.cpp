@@ -2,15 +2,13 @@
 
 #include "DataLink.h"
 
-namespace DataLinkSimulation{
-
 Define_Module(DataLink);
 
 DataLink::handleMessage(cMessage* msg){
     if(!msg->isSelfMessage()) {
-
+        Packet* incoming = check_and_cast<Packet*>(msg);
         simtime_t serviceTime = exponential(par("D").doubleValue()) + 
-            (par("L").doubleValue() / par("C").doubleValue()); 
+            (double(incoming->getSize()) / par("C").doubleValue());
             
         scheduleAt(simTime() + serviceTime, msg);
     }
@@ -20,4 +18,3 @@ DataLink::handleMessage(cMessage* msg){
 
 }
 
-}

@@ -2,8 +2,6 @@
 
 #include "Aircraft.h"
 
-namespace AircraftSimulation{
-
 Define_Module(Aircraft);
 
 void Aircraft::initialize(){
@@ -30,4 +28,3 @@ void Aircraft::generateNextPacket(){
     scheduleAt(simTime() + nextGen, timer_);
 }
 
-}

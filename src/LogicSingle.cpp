@@ -2,8 +2,6 @@
 
 #include "LogicSingle.h"
 
-namespace LogicSingleSimulation{
-
 Define_Module(LogicSingle);
 
 void LogicSingle::handleMessage(cMessage* msg){
@@ -12,4 +10,3 @@ void LogicSingle::handleMessage(cMessage* msg){
     send(msg, "channelOut", targetChannel);
 }
 
-}

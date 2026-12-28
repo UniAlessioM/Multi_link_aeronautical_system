@@ -3,8 +3,6 @@
 #include <omnetpp.h>
 using namespace omnetpp;
 
-namespace AircraftSimulation{
-
 class Packet : public cMessage{
 
     int bitSize;
@@ -16,8 +14,6 @@ public:
         bitSize(bitSize), aircraftID(aircraftID), genTime(genTime)
     {};
 
-    ~Packet();
-
     int getSize(){ 
         return bitSize; 
     };
@@ -26,6 +22,9 @@ public:
         return aircraftID;
     }
 
+    simtime_t getGenTime(){
+        return genTime;
+    }
+
 };
 
-}

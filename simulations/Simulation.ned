@@ -42,6 +42,6 @@ network multi_link_aeronautical_system
         }
 
         for z=0..K-1 {
-            dataLink[z].packetToGS --> groundStation.packetIn[z];
+            dataLink[z].packetToGS --> groundStation.packetIn;
         }
 }
