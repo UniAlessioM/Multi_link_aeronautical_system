@@ -6,33 +6,29 @@ namespace AircraftSimulation{
 
 Define_Module(Aircraft);
 
-/**
- * @todo implement
- */
-Aircraft::initialize(){
-    this->generate = new cMessage;
+void Aircraft::initialize(){
+    timer_ = new cMessage;
+    expLambda_ = 1.0/par("T");
+
     generateNextPacket();
 }
 
-/**
- * @todo implement - required: self message are used to simulate delays
- */
-Aircraft::handleMessage(cMessage* msg){
-    //
-    if(msg->isSelfMessage() && msg==generate){
+
+void Aircraft::handleMessage(cMessage* msg){
+
+    if(msg->isSelfMessage() && msg == timer_){
         Packet* packet = new Packet;
-        destModule = <...>;
-        destGate = <...>;
-        sendDirect(packet , propDelay , txDuration , destModule , destGate);
+        int numChannels = par("numChannels");
+
+        send(packet, "packetOut");
         generateNextPacket();
     }
 }
 
-/**
- * @todo implement
- */
-Aircraft::generateNextPacket(){
 
+void Aircraft::generateNextPacket(){
+    simtime_t nextGen = exponential(expLambda_);
+    scheduleAt(simTime() + nextGen, timer_);
 }
 
 }

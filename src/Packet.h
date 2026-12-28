@@ -6,13 +6,23 @@ using namespace omnetpp;
 namespace AircraftSimulation{
 
 class Packet : public cMessage{
-protected:
-    int byteSize;
+
+    int bitSize;
+    int idAircraft;
+    simtime_t genTime;
+
 public:
-    Packet();
+    Packet(int bitSize, simtime_t genTime = simTime(), int idAircraft = -1) {
+        this->bitSize = bitSize;
+        this->genTime = genTime;
+        this->idAircraft = idAircraft;
+    };
+
     ~Packet();
 
-    int getSize(){ return byteSize; };
+    int getSize(){ 
+        return bitSize; 
+    };
 };
 
 }

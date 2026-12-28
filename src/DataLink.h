@@ -13,9 +13,10 @@ namespace AircraftSimulation{
  * @todo design
  */
 class DataLink : public cSimpleModule{
-protected:
+
     cMessage* _end;
-public:
+
+protected:
     /**
      * @brief Initialization method (req.by cSimpleModule)
      */

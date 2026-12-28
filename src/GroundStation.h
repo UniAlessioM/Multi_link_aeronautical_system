@@ -13,9 +13,9 @@ namespace AircraftSimulation{
  * @todo design
  */
 class GroundStation : public cSimpleModule{
-protected:
+
     std::list<int>* receiver; // Pack of receivers (Data Links) modeled as waiting list
-public:
+protected:
     /**
      * @brief Initialization method (req.by cSimpleModule)
      */
