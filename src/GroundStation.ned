@@ -1,11 +1,11 @@
-package simulation;
+package multi_link_aeronautical_system;
 
 simple GroundStation
 {
     parameters:
         int K;
-        
+        int L;
+
     gates:
-        input receiver[K] @directIn; //Each receiver represent a Data Link (channel resources + hw/sw queue processing transmission)
-        input packetIn;
+        input packetIn[K]; //Each receiver represent a Data Link (channel resources + hw/sw queue processing transmission)
 }

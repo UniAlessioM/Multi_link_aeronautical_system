@@ -1,11 +1,11 @@
-package simulation;
+package multi_link_aeronautical_system;
 
 simple Aircraft
 {
     parameters:
-        double T @unit(s) = default(0.2); //Inter Packet Time
+        double T @unit(s) = default(0.2s); //Inter Packet Time
         int L;
 
     gates:
-        output packetOut; 
+        output packetOut;
 }

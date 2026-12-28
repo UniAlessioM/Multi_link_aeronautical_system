@@ -1,4 +1,4 @@
-package simulation;
+package multi_link_aeronautical_system;
 
 simple LogicSingle
 {

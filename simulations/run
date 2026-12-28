@@ -1,4 +1,4 @@
 #!/bin/sh
 cd `dirname $0`
-../src/simulation -n .:../src $*
-# for shared lib, use: opp_run -l ../src/simulation -n .:../src $*
+../src/multi_link_aeronautical_system -n .:../src $*
+# for shared lib, use: opp_run -l ../src/multi_link_aeronautical_system -n .:../src $*

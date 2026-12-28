@@ -1,3 +1,3 @@
-package Multi_link_aeronautical_system.simulations;
+package multi_link_aeronautical_system.simulations;
 
 @license(LGPL);
