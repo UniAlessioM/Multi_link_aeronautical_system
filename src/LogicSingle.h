@@ -5,15 +5,12 @@ using namespace omnetpp;
 
 #include "Packet.h"
 
-namespace LogicaSimulation{
+namespace LogicSingleSimulation{
 
-class Logica : public cSimpleModule{
+class LogicSingle : public cSimpleModule{
 
 protected:
-
-    virtual void initialize();
     virtual void handleMessage(cMessage* msg);
-
 };
 
 }

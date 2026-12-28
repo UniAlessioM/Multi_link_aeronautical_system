@@ -2,20 +2,10 @@
 
 #include "GroundStation.h"
 
-namespace AircraftSimulation{
+namespace GroundStationSimulation{
 
 Define_Module(GroundStation);
 
-/**
- * @todo implement
- */
-GroundStation::initialize(){
-
-}
-
-/**
- * @todo implement
- */
 GroundStation::handleMessage(cMessage* msg){
     Packet* incoming = check_and_cast<Packet*>(msg);
 
@@ -26,7 +16,7 @@ GroundStation::handleMessage(cMessage* msg){
      */
 
     // Single Path case
-    if(incoming->getSize() >= getParentModule()->par("L")){
+    if(incoming->getSize() >= par("L")){
         EV_INFO << "GroundStation: received packet from " << incoming->getAircraftID() << std::endl;
         // calculate e2e delay...
     }
@@ -36,6 +26,7 @@ GroundStation::handleMessage(cMessage* msg){
         // Already have an entry with part of message
         if(this->packet_tracker.contains(key)){
             this->packet_tracker[key] += incoming->getSize();
+            
             if(this->packet_tracker[key] >= getParentModule()->par("L")){
                 EV_INFO << "GroundStation: received packet " << key << std::endl;
                 // calculate e2e delay...

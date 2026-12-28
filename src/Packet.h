@@ -22,6 +22,10 @@ public:
         return bitSize; 
     };
 
+    int getAircraftID(){
+        return aircraftID;
+    }
+
 };
 
 }

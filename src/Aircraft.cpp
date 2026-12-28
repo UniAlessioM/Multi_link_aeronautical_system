@@ -18,7 +18,6 @@ void Aircraft::handleMessage(cMessage* msg){
 
     if(msg->isSelfMessage() && msg == timer_){
         Packet* packet = new Packet;
-        int numChannels = par("numChannels");
 
         send(packet, "packetOut");
         generateNextPacket();

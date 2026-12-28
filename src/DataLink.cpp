@@ -2,22 +2,21 @@
 
 #include "DataLink.h"
 
-namespace AircraftSimulation{
+namespace DataLinkSimulation{
 
 Define_Module(DataLink);
 
-/**
- * @todo implement
- */
-DataLink::initialize(){
-    int K = this->par("K");
-    receiver = new std::list<int>[K];
-}
-
-/**
- * @todo implement
- */
 DataLink::handleMessage(cMessage* msg){
+    if(!msg->isSelfMessage()) {
+
+        simtime_t serviceTime = exponential(par("D").doubleValue()) + 
+            (par("L").doubleValue() / par("C").doubleValue()); 
+            
+        scheduleAt(simTime() + serviceTime, msg);
+    }
+    else {
+        send(msg, "packetToGS");
+    }
 
 }
 

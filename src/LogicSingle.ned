@@ -1,6 +1,6 @@
 package simulation;
 
-simple Logica
+simple LogicSingle
 {
     parameters:
         int numAircraft;
@@ -8,5 +8,5 @@ simple Logica
 
     gates:
         input aircraftIn[numAircraft];
-        output  channelOut[numChannels];
+        output channelOut[numChannels];
 }

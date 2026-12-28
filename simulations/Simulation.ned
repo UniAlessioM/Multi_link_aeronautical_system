@@ -1,31 +1,47 @@
-package simulation.simulations;
+package simulations;
 
 import simulation.Aircraft;
 import simulation.GroundStation;
+import simulation.DataLink;
+import simulation.LogicSingle;
 
 network Simulation
 {
     parameters: 
         int K = default(1); 
         int N = default(1);
+        int L @unit(b) = default(112b); 
     
     submodules:
-        aircraft[N]: Aircraft;
+        aircraft[N]: Aircraft{
+            L = parent.L;
+        };
 
-        logic : Logica {
+        logic : LogicSingle {
             numAircraft = parent.N;
             numChannels = parent.K;
-        }
+        };
 
-        dataLink[K] : DataLink;
+        dataLink[K] : DataLink{
+            L = parent.L;
+        };
+
+        groundStation : GroundStation{
+            K = parent.K;
+            L = parent.L;
+
+        };
 
     connections:
-        for i=0..n-1 { 
+        for i=0..N-1 { 
             aircraft[i].packetOut --> logic.aircraftIn[i]; 
         }
 
-        for j=0..k-1 {
+        for j=0..K-1 {
             logic.channelOut[j] --> dataLink[j].packetIn;
         }
 
+        for z=0..K-1 {
+            dataLink[z].packetToGS --> groundStation.packetIn[z];
+        }   
 }
