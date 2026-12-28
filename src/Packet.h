@@ -8,21 +8,20 @@ namespace AircraftSimulation{
 class Packet : public cMessage{
 
     int bitSize;
-    int idAircraft;
+    int aircraftID;
     simtime_t genTime;
 
 public:
-    Packet(int bitSize, simtime_t genTime = simTime(), int idAircraft = -1) {
-        this->bitSize = bitSize;
-        this->genTime = genTime;
-        this->idAircraft = idAircraft;
-    };
+    Packet(int bitSize, int aircraftID = -1, simtime_t genTime = simTime()) :
+        bitSize(bitSize), aircraftID(aircraftID), genTime(genTime)
+    {};
 
     ~Packet();
 
     int getSize(){ 
         return bitSize; 
     };
+
 };
 
 }
