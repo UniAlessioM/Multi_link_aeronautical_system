@@ -5,9 +5,9 @@ simple DataLink
     parameters:
         double C @unit(bps) = default(1Mbps);
         double D @unit(ms) = default(3ms);
-        int L;
+        int L @unit(b);
 
     gates:
-        input packetIn; 
+        input packetIn;
         output packetToGS;
 }

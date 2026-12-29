@@ -1,5 +1,3 @@
-#pragma once
-
 #include "LogicSingle.h"
 
 Define_Module(LogicSingle);

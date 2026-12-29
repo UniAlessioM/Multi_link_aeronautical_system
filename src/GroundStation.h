@@ -2,6 +2,7 @@
 
 #include <omnetpp.h>
 using namespace omnetpp;
+using namespace std;
 
 #include <map>
 #include "Packet.h"
@@ -12,7 +13,7 @@ using namespace omnetpp;
  */
 class GroundStation : public cSimpleModule{
 
-    std::map<std::pair<simtime_t,unsigned>,unsigned> packet_tracker;
+    map<pair<simtime_t,unsigned>,unsigned> packet_tracker;
 
 protected:
 

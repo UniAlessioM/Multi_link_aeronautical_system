@@ -13,24 +13,30 @@ network multi_link_aeronautical_system
         int N = default(1);
         int L @unit(b) = default(112b);
 
+        @display("bgb=510,292");
+        
     submodules:
-        aircraft[N]: Aircraft{
+        aircraft[N]: Aircraft {
             L = parent.L;
-        };
+            @display("p=59,140");
+        }
 
-        logic : LogicSingle {
+        logic: LogicSingle {
             numAircraft = parent.N;
             numChannels = parent.K;
-        };
+            @display("p=173,140");
+        }
 
-        dataLink[K] : DataLink{
+        dataLink[K]: DataLink {
             L = parent.L;
-        };
+            @display("p=312,140");
+        }
 
-        groundStation : GroundStation{
+        groundStation: GroundStation {
             K = parent.K;
             L = parent.L;
-        };
+            @display("p=449,140");
+        }
 
     connections:
         for i=0..N-1 {

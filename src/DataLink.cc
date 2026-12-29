@@ -1,10 +1,8 @@
-#pragma once
-
 #include "DataLink.h"
 
 Define_Module(DataLink);
 
-DataLink::handleMessage(cMessage* msg){
+void DataLink::handleMessage(cMessage* msg){
     if(!msg->isSelfMessage()) {
         Packet* incoming = check_and_cast<Packet*>(msg);
         simtime_t serviceTime = exponential(par("D").doubleValue()) + 

@@ -1,9 +1,9 @@
 #pragma once
 
 #include <omnetpp.h>
+#include "Packet.h"
 using namespace omnetpp;
 
-#include "Packet.h"
 
 class Aircraft : public cSimpleModule{
 

@@ -4,7 +4,7 @@ simple Aircraft
 {
     parameters:
         double T @unit(s) = default(0.2s); //Inter Packet Time
-        int L;
+        int L @unit(b);
 
     gates:
         output packetOut;
