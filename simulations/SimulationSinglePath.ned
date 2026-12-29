@@ -14,16 +14,17 @@ network multi_link_aeronautical_system
         int L @unit(b) = default(112b);
 
         @display("bgb=510,292");
-        
+
     submodules:
         aircraft[N]: Aircraft {
+            id = index;
             L = parent.L;
             @display("p=59,140");
         }
 
         logic: LogicSingle {
-            numAircraft = parent.N;
-            numChannels = parent.K;
+            N = parent.N;
+            K = parent.K;
             @display("p=173,140");
         }
 

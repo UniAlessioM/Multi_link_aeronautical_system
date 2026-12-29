@@ -13,7 +13,7 @@ void Aircraft::initialize(){
 void Aircraft::handleMessage(cMessage* msg){
 
     if(msg->isSelfMessage() && msg == timer_){
-        Packet* packet = new Packet(par("L").intValue());
+        Packet* packet = new Packet(par("L").intValue(), par("id").intValue());
 
         send(packet, "packetOut");
         generateNextPacket();

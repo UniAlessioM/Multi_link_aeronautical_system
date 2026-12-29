@@ -4,7 +4,7 @@ simple DataLink
 {
     parameters:
         double C @unit(bps) = default(1Mbps);
-        double D @unit(ms) = default(3ms);
+        volatile double distTime @unit(s);
         int L @unit(b);
 
     gates:

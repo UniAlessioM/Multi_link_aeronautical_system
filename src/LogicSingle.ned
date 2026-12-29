@@ -3,10 +3,10 @@ package multi_link_aeronautical_system;
 simple LogicSingle
 {
     parameters:
-        int numAircraft = default(1);
-        int numChannels = default(1);
+        int N = default(1);
+        int K = default(1);
 
     gates:
-        input aircraftIn[numAircraft];
-        output channelOut[numChannels];
+        input aircraftIn[N];
+        output channelOut[K];
 }
