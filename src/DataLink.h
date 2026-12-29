@@ -4,7 +4,7 @@
 using namespace omnetpp;
 using namespace std;
 
-#include "Packet.h"
+#include "Fragment.h"
 #include <cmath>
 
 class DataLink : public cSimpleModule{

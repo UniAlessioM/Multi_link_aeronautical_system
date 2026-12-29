@@ -31,7 +31,7 @@ PROJECTRELATIVE_PATH = src
 O = $(PROJECT_OUTPUT_DIR)/$(CONFIGNAME)/$(PROJECTRELATIVE_PATH)
 
 # Object files for local .cc, .msg and .sm files
-OBJS = $O/Aircraft.o $O/DataLink.o $O/GroundStation.o $O/LogicSingle.o
+OBJS = $O/Aircraft.o $O/DataLink.o $O/GroundStation.o $O/LogicMulti.o $O/LogicSingle.o
 
 # Message files
 MSGFILES =

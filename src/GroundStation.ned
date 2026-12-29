@@ -8,5 +8,5 @@ simple GroundStation
         int L @unit(b);
 
     gates:
-        input packetIn;
+        input packetIn[K];
 }

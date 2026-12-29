@@ -5,7 +5,7 @@ using namespace omnetpp;
 using namespace std;
 
 #include <map>
-#include "Packet.h"
+#include "Fragment.h"
 
 /**
  * @brief The reference Ground Station to which DataLinks send their traffic
@@ -13,7 +13,7 @@ using namespace std;
  */
 class GroundStation : public cSimpleModule{
 
-    map<pair<simtime_t,unsigned>,unsigned> packet_tracker;
+    map<pair<simtime_t,int>,int> packet_tracker;
 
 protected:
 

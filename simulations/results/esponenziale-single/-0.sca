@@ -1,0 +1,86 @@
+version 3
+run esponenziale-single-0-20261229-18:08:05-46310
+attr configname esponenziale-single
+attr datetime 20261229-18:08:05
+attr datetimef 20261229-180805
+attr experiment esponenziale-single
+attr inifile omnetpp.ini
+attr iterationvars ""
+attr iterationvarsd ""
+attr iterationvarsf ""
+attr measurement ""
+attr network multi_link_aeronautical_system_single
+attr processid 46310
+attr repetition 0
+attr replication #0
+attr resultdir results
+attr runnumber 0
+attr seedset 0
+config network multi_link_aeronautical_system_single
+config *.dataLink[*].distTime exponential(2.8ms)
+config output-scalar-file results/esponenziale-single/-0.sca
+config output-vector-file results/esponenziale-single/-0.vec
+config repeat 1
+config seed-set 0
+config sim-time-limit 10s
+config *.N 5
+config *.K 2
+
+par multi_link_aeronautical_system_single.aircraft[0] typename "\"multi_link_aeronautical_system.Aircraft\""
+par multi_link_aeronautical_system_single.aircraft[0] T 0.2s
+attr unit s
+par multi_link_aeronautical_system_single.aircraft[0] L 112b
+attr unit b
+par multi_link_aeronautical_system_single.aircraft[0] id 0
+par multi_link_aeronautical_system_single.aircraft[1] typename "\"multi_link_aeronautical_system.Aircraft\""
+par multi_link_aeronautical_system_single.aircraft[1] T 0.2s
+attr unit s
+par multi_link_aeronautical_system_single.aircraft[1] L 112b
+attr unit b
+par multi_link_aeronautical_system_single.aircraft[1] id 1
+par multi_link_aeronautical_system_single.aircraft[2] typename "\"multi_link_aeronautical_system.Aircraft\""
+par multi_link_aeronautical_system_single.aircraft[2] T 0.2s
+attr unit s
+par multi_link_aeronautical_system_single.aircraft[2] L 112b
+attr unit b
+par multi_link_aeronautical_system_single.aircraft[2] id 2
+par multi_link_aeronautical_system_single.aircraft[3] typename "\"multi_link_aeronautical_system.Aircraft\""
+par multi_link_aeronautical_system_single.aircraft[3] T 0.2s
+attr unit s
+par multi_link_aeronautical_system_single.aircraft[3] L 112b
+attr unit b
+par multi_link_aeronautical_system_single.aircraft[3] id 3
+par multi_link_aeronautical_system_single.aircraft[4] typename "\"multi_link_aeronautical_system.Aircraft\""
+par multi_link_aeronautical_system_single.aircraft[4] T 0.2s
+attr unit s
+par multi_link_aeronautical_system_single.aircraft[4] L 112b
+attr unit b
+par multi_link_aeronautical_system_single.aircraft[4] id 4
+par multi_link_aeronautical_system_single.logic typename "\"multi_link_aeronautical_system.LogicSingle\""
+par multi_link_aeronautical_system_single.logic N 5
+par multi_link_aeronautical_system_single.logic K 2
+par multi_link_aeronautical_system_single.dataLink[0] typename "\"multi_link_aeronautical_system.DataLink\""
+par multi_link_aeronautical_system_single.dataLink[0] C 1e+06bps
+attr unit bps
+par multi_link_aeronautical_system_single.dataLink[0] distTime exponential(2.8ms)
+attr unit s
+par multi_link_aeronautical_system_single.dataLink[0] L 112b
+attr unit b
+par multi_link_aeronautical_system_single.dataLink[1] typename "\"multi_link_aeronautical_system.DataLink\""
+par multi_link_aeronautical_system_single.dataLink[1] C 1e+06bps
+attr unit bps
+par multi_link_aeronautical_system_single.dataLink[1] distTime exponential(2.8ms)
+attr unit s
+par multi_link_aeronautical_system_single.dataLink[1] L 112b
+attr unit b
+par multi_link_aeronautical_system_single.groundStation typename "\"multi_link_aeronautical_system.GroundStation\""
+par multi_link_aeronautical_system_single.groundStation K 2
+par multi_link_aeronautical_system_single.groundStation N 1
+par multi_link_aeronautical_system_single.groundStation L 112b
+attr unit b
+par multi_link_aeronautical_system_single typename "\"multi_link_aeronautical_system.simulations.multi_link_aeronautical_system_single\""
+par multi_link_aeronautical_system_single K 2
+par multi_link_aeronautical_system_single N 5
+par multi_link_aeronautical_system_single L 112b
+attr unit b
+

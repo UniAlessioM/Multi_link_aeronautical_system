@@ -6,7 +6,7 @@ import multi_link_aeronautical_system.GroundStation;
 import multi_link_aeronautical_system.DataLink;
 import multi_link_aeronautical_system.LogicSingle;
 
-network multi_link_aeronautical_system
+network multi_link_aeronautical_system_single
 {
     parameters:
         int K = default(1);
@@ -49,6 +49,6 @@ network multi_link_aeronautical_system
         }
 
         for z=0..K-1 {
-            dataLink[z].packetToGS --> groundStation.packetIn;
+            dataLink[z].packetToGS --> groundStation.packetIn[z];
         }
 }
