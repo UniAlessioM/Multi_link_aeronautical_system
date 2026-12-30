@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<analysis version="2">
-    <inputs>
-        <input pattern="$N=50, $K=3-0.sca"/>
-        <input pattern="$N=50, $K=3-0.vec"/>
-    </inputs>
-    <charts/>
-</analysis>
