@@ -15,7 +15,7 @@ def utilization(lambda_coef, average_responsetime):
 # E[N] under Pollaczek and Khinchin
 def mean_number_jobs_PK(lambda_coef, average_responsetime, variance_responsetime):
     rho = utilization(lambda_coef, average_responsetime)
-    return rho + (rho**2 + lambda_coef**2 * variance_responsetime)/ (2 * (1 - rho))
+    return rho + ((rho**2 + lambda_coef**2 * variance_responsetime)/ (2 * (1 - rho)))
 
 # E[N_q] = E[N] - rho
 def mean_number_jobs_queue(mean_jobs, lambda_coef, average_responsetime):
@@ -29,9 +29,12 @@ def mean_response_time(mean_jobs, lambda_coef):
 def mean_waiting_time(mean_response, average_responsetime):
     return mean_response - average_responsetime
 
+def H_k(K):
+    return sum(1/k for k in range(1, K+1))
+
 # Testing values
 
-N = {50,100,150,200}
+N = {50,100,150}
 K = {3,5,7,9}
 n_values = sorted(N, reverse=True)
 k_values = sorted(K)
@@ -45,7 +48,27 @@ def compute_single_path(n, k):
     average_job_queue = mean_number_jobs_queue(average_job_num, l, avg_res)
     average_response_time = mean_response_time(average_job_num, l)
     average_waiting_time = mean_waiting_time(average_response_time, avg_res)
-    return util, average_job_num, average_job_queue, average_response_time, average_waiting_time
+    return util, (average_job_num*k), (average_job_queue*k), average_response_time, average_waiting_time
+
+def compute_multi_path_exponetial(n,k):
+    # single queue metrics
+    l = n / T
+    h = H_k(k)
+    avg_res = D + L/(k*C)
+    var_res = D**2
+    average_fragment_num = mean_number_jobs_PK(l, avg_res, var_res)
+    average_fragment_response_time = mean_response_time(average_fragment_num, l)
+    average_fragment_waiting_time = mean_waiting_time(average_fragment_response_time, avg_res)
+
+    average_max_service_time = L/(k*C) + (h * D)
+    average_msg_response_time = average_max_service_time + (h * average_fragment_waiting_time)
+    average_msg_waiting_time = mean_waiting_time(average_msg_response_time, average_max_service_time)
+    average_msg_num = average_msg_response_time * l
+    average_msg_queue = mean_number_jobs_queue(average_msg_num, l, avg_res)
+    msg_util = utilization(l, avg_res)
+    return msg_util, average_msg_num, average_msg_queue, average_msg_response_time, average_msg_waiting_time
+
+
 
 def gen(i, j, computation, response_times=()):
     if i >= len(n_values):
@@ -55,10 +78,10 @@ def gen(i, j, computation, response_times=()):
     k = k_values[j]
     rho, en, eq, er, ew = computation(n, k);
     table_row = (
-        f"|{n} | **{k}** | {rho:.6g} | {(en*k):.6g} | "
-        f"{(eq*k):.6g} | {er:.6g} | {ew:.6g} |"
+        f"|{n} | **{k}** | {rho:.6g} | {en:.6g} | "
+        f"{eq:.6g} | {er:.6g} | {ew:.6g} |"
     )
-    er = math.log(er) # for log scale
+    #er = math.log(er) # for log scale
     row_response_times = (*response_times, er)
 
     if j + 1 < len(k_values):
@@ -95,4 +118,7 @@ def results(table_rows, bar_rows, max_response_time):
     print("```")
 
 table_rows, bar_rows, max_response_time = gen(0, 0, compute_single_path)
+results(table_rows, bar_rows, max_response_time)
+
+table_rows, bar_rows, max_response_time = gen(0, 0, compute_multi_path_exponetial)
 results(table_rows, bar_rows, max_response_time)

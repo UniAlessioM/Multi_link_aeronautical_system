@@ -194,7 +194,7 @@ $$ E[N] = E[R] \cdot \lambda $$
 
 $$ E[N_{q}] = E[N] - \rho $$
 
-where $\displaystyle \rho = \frac{\lambda}{\mu} = \frac{N}{E[T] E[S]}$. Following what described above we computed the following data:
+where $\displaystyle \rho = \frac{\lambda}{\mu} = \frac{N E[S]}{E[T]}$. Following what described above we computed the following data:
 
 ***data***
 
