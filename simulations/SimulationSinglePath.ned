@@ -34,7 +34,6 @@ network multi_link_aeronautical_system_single
         }
 
         groundStation: GroundStation {
-            K = parent.K;
             L = parent.L;
             @display("p=449,140");
         }
@@ -49,6 +48,6 @@ network multi_link_aeronautical_system_single
         }
 
         for z=0..K-1 {
-            dataLink[z].packetToGS --> groundStation.packetIn[z];
+            dataLink[z].packetToGS --> groundStation.packetIn++;
         }
 }

@@ -2,6 +2,10 @@
 
 Define_Module(Aircraft);
 
+Aircraft::~Aircraft(){
+    cancelAndDelete(timer_);
+}
+
 void Aircraft::initialize(){
     timer_ = new cMessage;
     expLambda_ = par("T").doubleValue();

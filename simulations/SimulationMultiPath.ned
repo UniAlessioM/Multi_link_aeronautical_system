@@ -29,12 +29,10 @@ network multi_link_aeronautical_system_multi
         }
 
         dataLink[K]: DataLink {
-            L = parent.L;
             @display("p=312,140");
         }
 
         groundStation: GroundStation {
-            K = parent.K;
             L = parent.L;
             @display("p=449,140");
         }
@@ -49,6 +47,6 @@ network multi_link_aeronautical_system_multi
         }
 
         for z=0..K-1 {
-            dataLink[z].packetToGS --> groundStation.packetIn[z];
+            dataLink[z].packetToGS --> groundStation.packetIn++;
         }
 }

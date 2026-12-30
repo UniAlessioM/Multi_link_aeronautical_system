@@ -15,7 +15,7 @@ void GroundStation::handleMessage(cMessage* msg){
      */
 
     if (Fragment* f = dynamic_cast<Fragment*>(msg)) {
-        EV_INFO << "Frammento " << (f->getIndex() + 1) << " di " << par("K").intValue() << endl;
+        EV_INFO << "Frammento " << (f->getIndex() + 1) << " di " << getParentModule()->par("K").intValue() << endl;
     }
 
     // eseguito sia per Packet sia per Fragment

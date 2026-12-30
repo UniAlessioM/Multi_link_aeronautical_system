@@ -14,12 +14,13 @@ using namespace std;
 class GroundStation : public cSimpleModule{
 
     map<pair<simtime_t,int>,int> packet_tracker;
+    simsignal_t delaySignal;
 
 protected:
 
-    simsignal_t delaySignal;
-
     virtual void initialize() override;
     virtual void handleMessage(cMessage *msg);
+
+    //void e2eEval(Packet* packet);
 };
 

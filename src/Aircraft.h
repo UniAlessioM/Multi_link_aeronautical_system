@@ -12,6 +12,10 @@ class Aircraft : public cSimpleModule{
 
     void generateNextPacket();
 
+public:
+
+    ~Aircraft();
+
 protected:
 
     virtual void initialize();
