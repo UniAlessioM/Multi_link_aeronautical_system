@@ -2,6 +2,10 @@
 
 Define_Module(GroundStation);
 
+void GroundStation::initialize(){
+    delaySignal = registerSignal("e2eDelay");
+}
+
 void GroundStation::handleMessage(cMessage* msg){
     Packet* incoming = check_and_cast<Packet*>(msg);
     /**
@@ -23,6 +27,7 @@ void GroundStation::handleMessage(cMessage* msg){
         simtime_t ritardo = simTime() - incoming->getGenTime();
         EV_INFO << "Pacchetto completo dall'aereo " << incoming->getAircraftID()
                 << ", ritardo = " << ritardo << endl;
+        emit(delaySignal, simTime() - incoming->getGenTime());
         packet_tracker.erase(key);
     }
 

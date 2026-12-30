@@ -7,7 +7,17 @@ DataLink::DataLink(){
 }
 
 DataLink::~DataLink(){
-    delete serviceEnd;
+    cancelAndDelete(serviceEnd);       // cancels it if scheduled, then deletes it
+
+    while (!waitingPackets.empty()) {  // frees packets still in the queue
+        delete waitingPackets.front();
+        waitingPackets.pop();
+    }
+}
+
+void DataLink::initialize(){
+    queueSignal = registerSignal("queue");
+    emit(queueSignal, 0L);
 }
 
 void DataLink::handleMessage(cMessage* msg){
@@ -25,12 +35,14 @@ void DataLink::handleServiceEnd(){
 
     send(waitingPackets.front(),"packetToGS");
     waitingPackets.pop();
+    emitQueueLength();
 
     if(!waitingPackets.empty()) startService();
 }
 
 void DataLink::handleIncomingPacket(Packet* incoming){
     waitingPackets.push(incoming);
+    emitQueueLength();
     if(waitingPackets.size() == 1)
         startService();
 }
@@ -41,5 +53,11 @@ void DataLink::startService(){
     EV_INFO << "Service time " << serviceTime << endl;
 
     scheduleAt(simTime() + serviceTime, serviceEnd);
+}
+
+void DataLink::emitQueueLength(){
+    // il primo elemento è in servizio, quindi non sta aspettando
+    long inAttesa = waitingPackets.empty() ? 0 : waitingPackets.size() - 1;
+    emit(queueSignal, inAttesa);
 }
 

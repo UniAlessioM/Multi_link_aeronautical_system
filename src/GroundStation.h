@@ -17,6 +17,9 @@ class GroundStation : public cSimpleModule{
 
 protected:
 
+    simsignal_t delaySignal;
+
+    virtual void initialize() override;
     virtual void handleMessage(cMessage *msg);
 };
 

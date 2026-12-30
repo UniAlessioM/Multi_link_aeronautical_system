@@ -4,7 +4,7 @@ Define_Module(Aircraft);
 
 void Aircraft::initialize(){
     timer_ = new cMessage;
-    expLambda_ = 1.0/par("T").doubleValue();
+    expLambda_ = par("T").doubleValue();
 
     generateNextPacket();
 }
