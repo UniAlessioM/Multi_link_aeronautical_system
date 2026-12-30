@@ -21,6 +21,6 @@ protected:
     virtual void initialize() override;
     virtual void handleMessage(cMessage *msg);
 
-    //void e2eEval(Packet* packet);
+    void e2eDelayEval(Packet* packet);
 };
 

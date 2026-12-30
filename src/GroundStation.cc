@@ -13,24 +13,28 @@ void GroundStation::handleMessage(cMessage* msg){
      * it to distinct SP and MP case without particular specialization
      * and obtain a simple e2e delay evaluation
      */
-
-    if (Fragment* f = dynamic_cast<Fragment*>(msg)) {
-        EV_INFO << "Frammento " << (f->getIndex() + 1) << " di " << getParentModule()->par("K").intValue() << endl;
+    if(incoming->getSize() >= par("L").intValue()){
+        e2eDelayEval(incoming);
     }
+    else{
+        EV_INFO << "Frammento " << (dynamic_cast<Fragment*>(incoming)->getIndex() + 1) << " di " << getParentModule()->par("K").intValue() << endl;
+        auto key = make_pair(incoming->getGenTime(), incoming->getAircraftID());
+        int& bit = packet_tracker[key];
+        bit += incoming->getSize();
 
-    // eseguito sia per Packet sia per Fragment
-    auto key = make_pair(incoming->getGenTime(), incoming->getAircraftID());
-    int& bit = packet_tracker[key];
-    bit += incoming->getSize();
-
-    if (bit >= par("L").intValue()) {
-        simtime_t ritardo = simTime() - incoming->getGenTime();
-        EV_INFO << "Pacchetto completo dall'aereo " << incoming->getAircraftID()
-                << ", ritardo = " << ritardo << endl;
-        emit(delaySignal, simTime() - incoming->getGenTime());
-        packet_tracker.erase(key);
+        if (bit >= par("L").intValue()){
+            e2eDelayEval(incoming);
+            packet_tracker.erase(key);
+        }
     }
 
     delete incoming;
+}
+
+void GroundStation::e2eDelayEval(Packet* packet){
+    simtime_t ritardo = simTime() - packet->getGenTime();
+    EV_INFO << "Pacchetto completo dall'aereo " << packet->getAircraftID()
+            << ", ritardo = " << ritardo << endl;
+    emit(delaySignal, ritardo);
 }
 

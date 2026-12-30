@@ -11,10 +11,7 @@ Makefile
 */Makefile
 
 out/
-simulations/
-!simulations/results/
-!simulations/*.ini
-!simultaions/*.ned
+simulations/run
 
 src/Simulation
 src/Simulation_dbg

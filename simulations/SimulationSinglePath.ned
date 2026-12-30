@@ -29,7 +29,6 @@ network multi_link_aeronautical_system_single
         }
 
         dataLink[K]: DataLink {
-            L = parent.L;
             @display("p=312,140");
         }
 
