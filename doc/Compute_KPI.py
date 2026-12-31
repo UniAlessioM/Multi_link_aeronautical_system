@@ -50,10 +50,11 @@ K = {3,5,7,9}
 n_values = sorted(N, reverse=True)
 k_values = sorted(K)
 
-def compute_single_path(n, k):
+def compute_single_path_exponential(n, k):
     l = n / (k * T)
     avg_res = D + L/C
     var_res = D**2
+
     util = utilization(l, avg_res)
     average_job_num = mean_number_jobs_PK(l, avg_res, var_res)
     average_job_queue = mean_number_jobs_queue(average_job_num, l, avg_res)
@@ -61,7 +62,19 @@ def compute_single_path(n, k):
     average_waiting_time = mean_waiting_time(average_response_time, avg_res)
     return util, (average_job_num*k), (average_job_queue*k), average_response_time, average_waiting_time
 
-def compute_multi_path_exponetial(n,k):
+def compute_single_path_lognormal(n, k):
+    l = n / (k * T)          
+    avg_res = D + L/C      
+    var_res = D**2           
+
+    util = utilization(l, avg_res)
+    average_job_num = mean_number_jobs_PK(l, avg_res, var_res)
+    average_job_queue = mean_number_jobs_queue(average_job_num, l, avg_res)
+    average_response_time = mean_response_time(average_job_num, l)
+    average_waiting_time = mean_waiting_time(average_response_time, avg_res)
+    return util, (average_job_num*k), (average_job_queue*k), average_response_time, average_waiting_time 
+
+def compute_multi_path_exponential(n,k):
     # single queue metrics
     l = n / T
     h = H_k(k)
@@ -149,10 +162,13 @@ def results(table_rows, bar_rows, max_response_time):
     print(bar_rows)
     print("```")
 
-table_rows, bar_rows, max_response_time = gen(0, 0, compute_single_path)
+table_rows, bar_rows, max_response_time = gen(0, 0, compute_single_path_exponential)
 results(table_rows, bar_rows, max_response_time)
 
-table_rows, bar_rows, max_response_time = gen(0, 0, compute_multi_path_exponetial)
+table_rows, bar_rows, max_response_time = gen(0, 0, compute_single_path_lognormal)
+results(table_rows, bar_rows, max_response_time)
+
+table_rows, bar_rows, max_response_time = gen(0, 0, compute_multi_path_exponential)
 results(table_rows, bar_rows, max_response_time)
 
 table_rows, bar_rows, max_response_time = gen(0, 0, compute_multi_path_lognormal)

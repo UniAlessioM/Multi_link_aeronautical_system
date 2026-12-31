@@ -1,5 +1,5 @@
 #
-# OMNeT++/OMNEST Makefile for Simulation
+# OMNeT++/OMNEST Makefile for Multi_link_aeronautical_system
 #
 # This file was generated with the command:
 #  opp_makemake -f --deep
@@ -7,7 +7,7 @@
 
 # Name of target to be created (-o option)
 TARGET_DIR = .
-TARGET_NAME = Simulation$(D)
+TARGET_NAME = Multi_link_aeronautical_system$(D)
 TARGET = $(TARGET_NAME)$(EXE_SUFFIX)
 TARGET_FILES = $(TARGET_DIR)/$(TARGET)
 
