@@ -19,7 +19,7 @@ public:
 protected:
 
     simsignal_t queueSignal;
-    virtual void initialize() override;
+    virtual void initialize();
     void emitQueueLength();
 
     virtual void handleMessage(cMessage* msg);

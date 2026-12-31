@@ -18,7 +18,7 @@ class GroundStation : public cSimpleModule{
 
 protected:
 
-    virtual void initialize() override;
+    virtual void initialize();
     virtual void handleMessage(cMessage *msg);
 
     void e2eDelayEval(Packet* packet);

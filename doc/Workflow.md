@@ -164,7 +164,7 @@ Here we have to analize the two distribution separtly, beacuse we get two differ
 
 * **Lognormal distribution**: Known that the $\Phi\bigl(\frac{\ln(x) - \mu}{\sigma}\bigr)$ so the integral becomes:
 
-    $$ \int_{0}^{+\infty} 1 - \Phi\biggl(\frac{\ln(x) - \mu}{\sigma}\biggr)^{K} $$
+    $$ \int_{0}^{+\infty} 1 - \Phi\biggl(\frac{\ln(x) - \mu}{\sigma}\biggr)^{K} dx$$
 
     This has no close solution, so we need it to compute numericaly, in this form thow is numericaly instable, so we need to apply some operations. As before we consider a variabile change: $\frac{\ln(x) - \mu}{\sigma} = z$, so $dx = \sigma e^{\mu + \sigma z}dz$, the integral becomes:
 
@@ -172,15 +172,15 @@ Here we have to analize the two distribution separtly, beacuse we get two differ
 
     Here we can apply the _integration by parts_ to obtain:
 
-    $$ \int_{-\infty}^{+\infty} (1 - \Phi(z)^{K}) \sigma e^{\mu + \sigma z} dz = (1-\Phi(z)^{K})e^{\mu+\sigma z} \biggr|_{-\infty}^{\infty} - \int_{-\infty}^{\infty}-K f_{x}(z) \Phi(z)^{K-1} e^{\mu+\sigma z}$$
+    $$ \int_{-\infty}^{+\infty} (1 - \Phi(z)^{K}) \sigma e^{\mu + \sigma z} dz = (1-\Phi(z)^{K})e^{\mu+\sigma z} \biggr|_{-\infty}^{\infty} - \int_{-\infty}^{\infty}-K f_{x}(z) \Phi(z)^{K-1} e^{\mu+\sigma z} dz$$
 
     Given that for $+\infty$ the $f(x) = 1 - \Phi(z)^{K} \to 0$ and for $-\infty$ the $g(x) = e^{\mu + \sigma z} \to 0$ the first therm is removable. so we obtain
 
-    $$ e^{\mu} \int_{-\infty}^{\infty}K f_{x}(z) \Phi(z)^{K-1} e^{\sigma z} $$
+    $$ e^{\mu} \int_{-\infty}^{\infty}K f_{x}(z) \Phi(z)^{K-1} e^{\sigma z} dz$$
 
     So in this case we obtain:
 
-    $$ E[\max_{i \in K}(S_{i})] = \frac{L}{KC} + e^{\mu} \int_{-\infty}^{\infty}K f_{x}(z) \Phi(z)^{K-1} e^{\sigma z}$$
+    $$ E[\max_{i \in K}(S_{i})] = \frac{L}{KC} + e^{\mu} \int_{-\infty}^{\infty}K f_{x}(z) \Phi(z)^{K-1} e^{\sigma z} dz$$
 
 Still what we obtain is an approximation of the $E[R]$, what we can do to find a resable aprox is to consider the queues independ, getting this approximation:
 

@@ -1,4 +1,7 @@
 import math
+import numpy as np
+from scipy.integrate import quad
+from scipy.stats import norm
 
 # Parameters
 
@@ -32,6 +35,14 @@ def mean_waiting_time(mean_response, average_responsetime):
 def H_k(K):
     return sum(1/k for k in range(1, K+1))
 
+def expected_max(K, L, C, mu, sigma):
+    def integrand(z):
+        return np.exp(np.log(K) + norm.logpdf(z) + (K - 1) * norm.logcdf(z)
+                      + mu + sigma * z)
+
+    integral, _ = quad(integrand, -np.inf, np.inf)
+    return L / (K * C) + integral
+
 # Testing values
 
 N = {50,100,150}
@@ -61,6 +72,7 @@ def compute_multi_path_exponetial(n,k):
     average_fragment_waiting_time = mean_waiting_time(average_fragment_response_time, avg_res)
 
     average_max_service_time = L/(k*C) + (h * D)
+    
     average_msg_response_time = average_max_service_time + (h * average_fragment_waiting_time)
     average_msg_waiting_time = mean_waiting_time(average_msg_response_time, average_max_service_time)
     average_msg_num = average_msg_response_time * l
@@ -68,6 +80,26 @@ def compute_multi_path_exponetial(n,k):
     msg_util = utilization(l, avg_res)
     return msg_util, average_msg_num, average_msg_queue, average_msg_response_time, average_msg_waiting_time
 
+
+def compute_multi_path_lognormal(n,k) :
+    l = n / T
+    h = H_k(k)
+    avg_res = D + L/(k*C)
+    var_res = D**2
+    average_fragment_num = mean_number_jobs_PK(l, avg_res, var_res)
+    average_fragment_response_time = mean_response_time(average_fragment_num, l)
+    average_fragment_waiting_time = mean_waiting_time(average_fragment_response_time, avg_res)
+
+    sigma = math.sqrt(math.log(2))
+    mu = math.log(D) - sigma**2 / 2
+    average_max_service_time = expected_max(k, L, C, mu, sigma)
+
+    average_msg_response_time = average_max_service_time + (h * average_fragment_waiting_time)
+    average_msg_waiting_time = mean_waiting_time(average_msg_response_time, average_max_service_time)
+    average_msg_num = average_msg_response_time * l
+    average_msg_queue = mean_number_jobs_queue(average_msg_num, l, avg_res)
+    msg_util = utilization(l, avg_res)
+    return msg_util, average_msg_num, average_msg_queue, average_msg_response_time, average_msg_waiting_time
 
 
 def gen(i, j, computation, response_times=()):
@@ -121,4 +153,7 @@ table_rows, bar_rows, max_response_time = gen(0, 0, compute_single_path)
 results(table_rows, bar_rows, max_response_time)
 
 table_rows, bar_rows, max_response_time = gen(0, 0, compute_multi_path_exponetial)
+results(table_rows, bar_rows, max_response_time)
+
+table_rows, bar_rows, max_response_time = gen(0, 0, compute_multi_path_lognormal)
 results(table_rows, bar_rows, max_response_time)
