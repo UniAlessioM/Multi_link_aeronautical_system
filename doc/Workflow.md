@@ -198,6 +198,49 @@ where $\displaystyle \rho = \frac{\lambda}{\mu} = \frac{N E[S]}{E[T]}$. Followin
 
 ***data***
 
+We can see that the two system have drammaticly difference utilization and performance, this is strange but with a few computation we can easly explain it. firstly we take the stability condition for both system:
+
+$$ \rho_{Sp} = \frac{N E[S]}{K E[T]} < 1 \\ \rho_{Mp} = \frac{N E[S]}{E[T]} < 1$$
+
+Give the fact that we find a exact value of $E[T]$ and that in a real world application isn't uncommon to requrire a specific updata frequency, we want to find the maximum tollerated average $E[D]$ to ensure that the system is stable. To achive this we also make someother assumption on the remaning paramiter, outherwise we will have to much range of freedom and it will be hard to find what we want. We immagine that, the number of plane that our system has to serve is not negotiable, if we have a squad of 200 planes we need to serve them, we can't remove planes because of the protocol; we consider the message lenght the one from the ADS-B protocol and same with the $C$. Give this we can define $E[D]$ in function of $K$ and the two fraction $\alpha$ and $\beta$
+
+$$ \rho_{Sp} < 1 \Rightarrow E[D] < K \frac{E[T]}{N} - \frac{L}{C} = K \alpha - \beta$$
+
+$$ \rho_{Mp} < 1 \Rightarrow E[D] < \frac{E[T]}{N} - \frac{L}{KC} = \alpha - \frac{\beta}{K}$$
+
+So we clearly see that in the single path sistem the maximum stable $E[D]$ grows linerly with $K$, instead in the muti path, it grow by a factor of $\frac{1}{K}$ saturating at $\alpha$, so increasing the number of channel is more usefull in the single path than in the multi path. But we can go a step foward: by equaling the two maxes we can find the point in witch they are equal. 
+
+$$K \alpha - \beta = \alpha - \frac{\beta}{K} $$
+
+Solving the equation give us two solutions, one is obius $K=1$ where the two modes work identicaly, the other is more intersting $K = \frac{\beta}{\alpha}$, so considering that $\alpha, \beta > 0$ in order to have a realistic system, putting one or more values to $0$ isn't usefull (a system that trasmit packet with lenght 0 is real), se can study what happens when the division of $\frac{\beta}{\alpha}$ changes:
+
+<p align="center">
+    <img src="img/Plot.png" alt="Figure: Single-Path" height="300">
+</p>
+<p align="center">
+    <b> Graph for fraction equal to 1 </b>
+</p>
+
+<p align="center">
+    <img src="img/PlotL.png" alt="Figure: Single-Path" height="300">
+</p>
+<p align="center">
+    <b> Graph for fraction lower then 1 </b>
+</p>
+
+<p align="center">
+    <img src="img/PlotG.png" alt="Figure: Single-Path" height="300">
+</p>
+<p align="center">
+    <b> Graph for fraction grater than 1 </b>
+</p>
+
+Taken this graph and and the real world constraint ($E[D] \geq 0$ & $K \in \mathbb{Z} \geq 1$), we can see that when $\frac{\beta}{\alpha} \geq 1$ the single path is always better in the domain, when its lover than 1 the multi path system beat the single path, but only when we are between $K=\frac{\beta}{\alpha}$ and $K=1$ but thats not in domain. 
+
+For any $K>1$ and $E[D]>0$, multi-path transmission loads each link more than single-path transmission. Its stability region is therefore smaller, and it saturates first.
+
+So in our experiment we defined the delay in order to saturate the multipath system, obtaning the above data.
+
 # Defining factors
 
 ## Factors

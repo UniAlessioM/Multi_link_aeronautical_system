@@ -1,0 +1,59 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\usepackage{pgfplots}
+\usepgfplotslibrary{fillbetween}
+\pgfplotsset{compat=1.18}
+
+% Change these values to update both curves and the horizontal asymptote.
+\def\Alpha{1}
+\def\Beta{1}
+
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[
+  width=12cm,
+  height=8cm,
+  xmin=0, xmax=3,
+  ymin=-1, ymax=3,
+  axis lines=middle,
+  xlabel={$K$},
+  ylabel={$E[D]$},
+  xlabel style={at={(axis cs:3,0)}, anchor=west},
+  ylabel style={at={(axis cs:0,3)}, anchor=south},
+  grid=both,
+  minor tick num=1,
+  legend style={at={(0.02,0.98)}, anchor=north west, fill=white},
+  clip=true,
+  unbounded coords=jump,
+]
+  \addplot[name path=linear, draw=none, forget plot, domain=0:3, samples=200]
+    {\Alpha*x-\Beta};
+  \addplot[name path=reciprocal, draw=none, forget plot, domain=0.05:3, samples=300]
+    {\Alpha-\Beta/x};
+  \path[name path=plotbottom] (axis cs:0,-2) -- (axis cs:3,-2);
+
+  \addplot[blue!15, draw=none, fill opacity=0.5, forget plot]
+    fill between[of=linear and plotbottom];
+  \addplot[red!15, draw=none, fill opacity=0.5, forget plot]
+    fill between[of=reciprocal and plotbottom];
+
+  \addplot[blue, thick, dashed, domain=0:3, samples=200]
+    {\Alpha*x-\Beta};
+  \addlegendentry{$E[D]=\alpha K-\beta$}
+
+  \addplot[red, thick, dashed, domain=0.05:3, samples=300]
+    {\Alpha-\Beta/x};
+  \addlegendentry{$E[D]=\alpha-{\beta}/{K}$}
+
+  \addplot[only marks, mark=*, black, forget plot]
+    coordinates {(1,{\Alpha-\Beta}) ({\Beta/\Alpha},0)};
+  \node[above right, fill=white, inner sep=1pt]
+    at (axis cs:1,{\Alpha-\Beta}) {};
+  \node[below right, fill=white, inner sep=1pt]
+    at (axis cs:{\Beta/\Alpha},0) {};
+  
+  \addplot[gray, dashed, forget plot]
+    coordinates {(0,0) (0,3)};
+\end{axis}
+\end{tikzpicture}
+\end{document}

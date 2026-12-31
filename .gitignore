@@ -3,6 +3,7 @@ doc/img/*
 !doc/img/Multi_path.png
 !doc/img/Single_path.tex
 !doc/img/Single_path.png
+<<<<<<< Updated upstream
 
 .*
 !.gitignore
@@ -15,3 +16,11 @@ simulations/run
 
 src/Simulation
 src/Simulation_dbg
+=======
+!doc/img/Plot.tex
+!doc/img/Plot.png
+!doc/img/PlotG.png
+!doc/img/PlotL.png
+simulations/results/*/*
+!simulations/results/*/*.anf
+>>>>>>> Stashed changes
