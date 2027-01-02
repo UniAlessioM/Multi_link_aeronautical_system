@@ -10,15 +10,12 @@ class Aircraft : public cSimpleModule{
     cMessage* timer_;
     simtime_t expLambda_;
 
-    void generateNextPacket();
-
-public:
+protected:
 
     ~Aircraft();
 
-protected:
-
     virtual void initialize();
     virtual void handleMessage(cMessage* msg);
-
+    void generateNextPacket();
+    
 };

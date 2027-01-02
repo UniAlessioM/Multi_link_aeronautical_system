@@ -2,6 +2,7 @@
 
 #include <omnetpp.h>
 using namespace omnetpp;
+using namespace std;
 
 #include "Packet.h"
 
@@ -9,17 +10,15 @@ using namespace omnetpp;
 
 class DataLink : public cSimpleModule{
 
-    std::queue<Packet*> waitingPackets; //The list of packets waiting to be served - front is currently on process
+    queue<pair<Packet* , simtime_t>> waitingPackets; //The list of packets waiting to be served - front is currently on process
     cMessage* serviceEnd;               //Signal to schedule service end on current packet
-
-public:
-    DataLink();
-    ~DataLink();
+    simsignal_t queueSignal;
+    simsignal_t queueTimeSignal;
 
 protected:
 
-    simsignal_t queueSignal;
     virtual void initialize();
+
     void emitQueueLength();
 
     virtual void handleMessage(cMessage* msg);
@@ -37,4 +36,10 @@ protected:
      * @brief Simulate work on current packet: extract a service time and schedule serviceEnd accordingly
      */
     virtual void startService();
+
+public:
+
+    DataLink();
+    ~DataLink();
+
 };

@@ -17,7 +17,7 @@ void GroundStation::handleMessage(cMessage* msg){
         e2eDelayEval(incoming);
     }
     else{
-        EV_INFO << "Frammento " << (dynamic_cast<Fragment*>(incoming)->getIndex() + 1) << " di " << getParentModule()->par("K").intValue() << endl;
+        EV_INFO << "Fragment " << (dynamic_cast<Fragment*>(incoming)->getIndex() + 1) << " of " << getParentModule()->par("K").intValue() << endl;
         auto key = make_pair(incoming->getGenTime(), incoming->getAircraftID());
         int& bit = packet_tracker[key];
         bit += incoming->getSize();
@@ -32,9 +32,17 @@ void GroundStation::handleMessage(cMessage* msg){
 }
 
 void GroundStation::e2eDelayEval(Packet* packet){
-    simtime_t ritardo = simTime() - packet->getGenTime();
-    EV_INFO << "Pacchetto completo dall'aereo " << packet->getAircraftID()
-            << ", ritardo = " << ritardo << endl;
-    emit(delaySignal, ritardo);
+    simtime_t delay = simTime() - packet->getGenTime();
+
+    if ( != packet->getServiceTime()) {
+        throw cRuntimeError("Delay mismatch (aircraft %d): packet %s, accumulated %s",
+                            (int)packet->getAircraftID(),
+                            packet.str().c_str(),
+                            packet->getServiceTime().str().c_str());
+    }
+
+    EV_INFO << "Complete packet " << packet->getAircraftID()
+            << ", delay = " << delay << endl;
+    emit(delaySignal, delay);
 }
 

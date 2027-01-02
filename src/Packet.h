@@ -9,6 +9,8 @@ class Packet : public cMessage{
     int aircraftID;
     simtime_t genTime;
 
+    simtime_t serviceTime;
+
 public:
     Packet(int bitSize, int aircraftID = -1, simtime_t genTime = simTime()) :
         bitSize(bitSize), aircraftID(aircraftID), genTime(genTime)

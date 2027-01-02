@@ -7,17 +7,18 @@ DataLink::DataLink(){
 }
 
 DataLink::~DataLink(){
-    cancelAndDelete(serviceEnd);       // cancels it if scheduled, then deletes it
+    cancelAndDelete(serviceEnd);
 
-    while (!waitingPackets.empty()) {  // frees packets still in the queue
-        delete waitingPackets.front();
+    while (!waitingPackets.empty()) {  
+        delete waitingPackets.front().first;
         waitingPackets.pop();
     }
 }
 
 void DataLink::initialize(){
-    queueSignal = registerSignal("queue");
+    queueSignal = registerSignal("queueLenght");
     emit(queueSignal, 0L);
+    queueTimeSignal = registerSignal("queueTime");
 }
 
 void DataLink::handleMessage(cMessage* msg){
@@ -32,26 +33,31 @@ void DataLink::handleMessage(cMessage* msg){
 void DataLink::handleServiceEnd(){
     if(waitingPackets.empty())
         return;
-
-    send(waitingPackets.front(),"packetToGS");
+    
+    send(waitingPackets.front().first,"packetToGS");
     waitingPackets.pop();
+
     emitQueueLength();
 
     if(!waitingPackets.empty()) startService();
 }
 
 void DataLink::handleIncomingPacket(Packet* incoming){
-    waitingPackets.push(incoming);
+    waitingPackets.push(make_pair(incoming, simTime()));
+
     emitQueueLength();
+
     if(waitingPackets.size() == 1)
         startService();
 }
 
 void DataLink::startService(){
-    simtime_t serviceTime = par("distTime").doubleValue() + waitingPackets.front()->getSize() / par("C").doubleValue();
-    
-    EV_INFO << "Service time " << serviceTime << endl;
+    simtime_t queueTime = simTime() - waitingPackets.front().second;
+    simtime_t serviceTime = par("distTime").doubleValue() + waitingPackets.front().first->getSize() / par("C").doubleValue();
+    EV_INFO << "Service time: " << serviceTime << " - Queue time: "<< queueTime << endl;
 
+    waitingPackets.front().first.serviceTime = serviceTime + queueTime;
+    emit(queueTimeSignal, queueTime);
     scheduleAt(simTime() + serviceTime, serviceEnd);
 }
 
