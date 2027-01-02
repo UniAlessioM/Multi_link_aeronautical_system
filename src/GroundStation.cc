@@ -1,4 +1,5 @@
 #include "GroundStation.h"
+#include <cassert>
 
 Define_Module(GroundStation);
 
@@ -34,12 +35,17 @@ void GroundStation::handleMessage(cMessage* msg){
 void GroundStation::e2eDelayEval(Packet* packet){
     simtime_t delay = simTime() - packet->getGenTime();
 
-    if ( != packet->getServiceTime()) {
-        throw cRuntimeError("Delay mismatch (aircraft %d): packet %s, accumulated %s",
+    assert(delay == packet->knownDelay);
+
+    /*#ifndef NDEBUG
+    if ( delay != packet->knownDelay ) {
+        throw cRuntimeError("Delay mismatch (aircraft %d, packet @ %l): acknowledged delay %l against actual %l",
                             (int)packet->getAircraftID(),
-                            packet.str().c_str(),
-                            packet->getServiceTime().str().c_str());
+                            packet->getGenTime(),
+                            packet->knownDelay,
+                            delay);
     }
+    #endif*/
 
     EV_INFO << "Complete packet " << packet->getAircraftID()
             << ", delay = " << delay << endl;

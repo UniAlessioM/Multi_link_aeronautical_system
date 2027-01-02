@@ -56,7 +56,10 @@ void DataLink::startService(){
     simtime_t serviceTime = par("distTime").doubleValue() + waitingPackets.front().first->getSize() / par("C").doubleValue();
     EV_INFO << "Service time: " << serviceTime << " - Queue time: "<< queueTime << endl;
 
-    waitingPackets.front().first.serviceTime = serviceTime + queueTime;
+    #ifndef NDEBUG
+        waitingPackets.front().first->knownDelay = queueTime + serviceTime;
+        EV_DEBUG << "Packet current delay: " << waitingPackets.front().first->knownDelay << std::endl;
+    #endif
     emit(queueTimeSignal, queueTime);
     scheduleAt(simTime() + serviceTime, serviceEnd);
 }
